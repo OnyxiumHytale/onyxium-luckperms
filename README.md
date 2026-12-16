@@ -52,3 +52,7 @@ var luckPerms = proxyServer().services().get(LuckPerms.class).orElseThrow();
 ```
 
 The outer JAR contains the API and plugin entry point. The adapter under `src/adapter/` runs with the LuckPerms engine in an isolated class loader. The build uses the API, shared engine and loader utilities from [LuckPerms 5.5.96](https://github.com/LuckPerms/LuckPerms/tree/6505d454bc5fa2c5114a075c5be283bb5f2d183e). The upstream MIT licence is included in the plugin JAR.
+
+## Credits
+
+[lucko](https://github.com/lucko) created [LuckPerms](https://github.com/LuckPerms/LuckPerms). Thanks to lucko and everyone who contributes to the project. [oskarscot](https://github.com/oskarscot) wrote the Onyxium adapter.
