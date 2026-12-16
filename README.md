@@ -4,18 +4,10 @@ Manage proxy permissions with [LuckPerms](https://luckperms.net/). The adapter r
 
 ## Install
 
-Use Java 25 and Onyxium `0.1.2-SNAPSHOT`. To build the plugin from source, include the pinned LuckPerms submodule.
-
-```sh
-git clone --recurse-submodules git@github.com:OnyxiumHytale/onyxium-luckperms.git
-cd onyxium-luckperms
-./gradlew :jar
-```
-
-If you already cloned the repository, run `git submodule update --init --recursive` first.
+Use Java 25 and Onyxium `0.1.2-SNAPSHOT`. Download the plugin JAR from [GitHub Releases](https://github.com/OnyxiumHytale/onyxium-luckperms/releases) or pick a [development build](https://repo.onyxium.dev/#/snapshots/dev/onyxium/onyxium-luckperms/0.1.0-SNAPSHOT).
 
 1. Stop the proxy. Move `onyxium-permissions.jar` or any other permission provider out of the proxy’s `plugins/` folder. Keep its data in case you want to switch back. Existing grants aren’t imported.
-2. Copy `build/libs/onyxium-luckperms-0.1.0-SNAPSHOT.jar` into that folder.
+2. Copy the downloaded JAR into that folder.
 3. Start the proxy and run `lpo info` in its console.
 
 LuckPerms downloads its libraries on first use. It stores its configuration and local H2 database in `plugins/luckperms/`. You can change the [storage settings](https://luckperms.net/wiki/Storage-types) in `config.yml`.
@@ -52,6 +44,22 @@ var luckPerms = proxyServer().services().get(LuckPerms.class).orElseThrow();
 ```
 
 The outer JAR contains the API and plugin entry point. The adapter under `src/adapter/` runs with the LuckPerms engine in an isolated class loader. The build uses the API, shared engine and loader utilities from [LuckPerms 5.5.96](https://github.com/LuckPerms/LuckPerms/tree/6505d454bc5fa2c5114a075c5be283bb5f2d183e). The upstream MIT licence is included in the plugin JAR.
+
+## Build and publish
+
+To build the plugin from source, include the pinned LuckPerms submodule.
+
+```sh
+git clone --recurse-submodules git@github.com:OnyxiumHytale/onyxium-luckperms.git
+cd onyxium-luckperms
+./gradlew :jar
+```
+
+If you already cloned the repository, run `git submodule update --init --recursive` first.
+
+The plugin JAR is in `build/libs/`. Run `./gradlew build` to include the upstream tests or `./gradlew :publishToMavenLocal` to check the Maven publication locally.
+
+[GitHub Actions](https://github.com/OnyxiumHytale/onyxium-luckperms/actions/workflows/build.yml) offers the JAR as a download on each successful build. Pushes to `main` also publish `dev.onyxium:onyxium-luckperms:0.1.0-SNAPSHOT` to [Onyxium snapshots](https://repo.onyxium.dev/snapshots). A tag such as `v0.1.0` publishes version `0.1.0` to [Onyxium releases](https://repo.onyxium.dev/releases) and attaches the JAR to the GitHub release.
 
 ## Credits
 

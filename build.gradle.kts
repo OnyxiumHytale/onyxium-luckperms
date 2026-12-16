@@ -1,7 +1,10 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
+import org.gradle.api.credentials.PasswordCredentials
+import org.gradle.authentication.http.BasicAuthentication
 
 plugins {
     java
+    `maven-publish`
     id("com.gradleup.shadow") version "9.6.1" apply false
 }
 
@@ -87,6 +90,7 @@ val engine = tasks.register<ShadowJar>("engine") {
 }
 
 tasks.processResources {
+    inputs.property("version", project.version)
     filesMatching("onyxium.json") {
         expand(mapOf("version" to project.version))
     }
@@ -98,4 +102,50 @@ tasks.jar {
     from(engine)
     from("upstream/LICENSE.txt") { rename { "LICENSE-LuckPerms.txt" } }
     from("LICENSE")
+}
+
+val repository = if (version.toString().endsWith("-SNAPSHOT")) "snapshots" else "releases"
+val projectUrl = "https://github.com/OnyxiumHytale/onyxium-luckperms"
+
+publishing {
+    publications.register<MavenPublication>("maven") {
+        from(components["java"])
+        pom {
+            name.set("LuckPerms for Onyxium")
+            description.set("LuckPerms permission provider for the Onyxium proxy")
+            url.set(projectUrl)
+            licenses {
+                license {
+                    name.set("MIT License")
+                    url.set("https://opensource.org/license/mit")
+                }
+            }
+            developers {
+                developer {
+                    id.set("oskarscot")
+                    url.set("https://github.com/oskarscot")
+                    roles.add("Onyxium adapter author")
+                }
+                developer {
+                    id.set("lucko")
+                    url.set("https://github.com/lucko")
+                    roles.add("LuckPerms author")
+                }
+            }
+            scm {
+                url.set(projectUrl)
+                connection.set("scm:git:$projectUrl.git")
+                developerConnection.set("scm:git:ssh://git@github.com/OnyxiumHytale/onyxium-luckperms.git")
+            }
+        }
+    }
+
+    repositories.maven {
+        name = "reposilite"
+        url = uri("https://repo.onyxium.dev/$repository")
+        credentials(PasswordCredentials::class)
+        authentication {
+            create<BasicAuthentication>("basic")
+        }
+    }
 }
