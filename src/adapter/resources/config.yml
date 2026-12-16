@@ -1,0 +1,17 @@
+# Permissions with server=proxy apply across Onyxium. Use backend=survival
+# to limit a permission to the backend named survival in onyxium.yml.
+server: proxy
+
+# H2 keeps data in this directory. For shared storage, configure LuckPerms
+# on the Hytale servers separately and point them at the same database.
+storage-method: h2
+data:
+  address: localhost
+  database: luckperms
+  username: ""
+  password: ""
+  table-prefix: "luckperms_"
+
+messaging-service: auto
+sync-minutes: -1
+auto-install-translations: false

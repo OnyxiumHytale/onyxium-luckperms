@@ -1,0 +1,6 @@
+{
+  "id": "luckperms",
+  "version": "${version}",
+  "authors": ["oskarscot"],
+  "main": "dev.onyxium.luckperms.LuckPermsPlugin"
+}
